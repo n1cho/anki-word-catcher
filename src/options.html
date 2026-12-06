@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>Anki Word Catcher — настройки</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <main>
+    <h1>Anki Word Catcher</h1>
+    <p class="sub">Двойной клик по слову → перевод → карточка в Anki.</p>
+
+    <section>
+      <h2>1. Перевод</h2>
+      <div class="row">
+        <label><input type="radio" name="provider" value="google"> Google Translate — без ключа, бесплатно</label>
+        <label><input type="radio" name="provider" value="deepl"> DeepL API — нужен бесплатный ключ</label>
+      </div>
+      <div class="row" id="deepl-row">
+        <label for="deeplKey">Ключ DeepL API</label>
+        <input id="deeplKey" type="password" placeholder="xxxxxxxx-xxxx-…:fx" autocomplete="off">
+        <small>Ключ хранится только в этом браузере и отправляется только на сервер DeepL.</small>
+      </div>
+      <div class="grid">
+        <div>
+          <label for="sourceLang">Язык текста</label>
+          <select id="sourceLang">
+            <option value="auto">Определить автоматически</option>
+            <option value="cs">Чешский</option>
+            <option value="en">Английский</option>
+            <option value="de">Немецкий</option>
+            <option value="pl">Польский</option>
+            <option value="sk">Словацкий</option>
+          </select>
+        </div>
+        <div>
+          <label for="targetLang">Язык перевода</label>
+          <select id="targetLang">
+            <option value="uk">Украинский</option>
+            <option value="ru">Русский</option>
+            <option value="en">Английский</option>
+            <option value="cs">Чешский</option>
+          </select>
+        </div>
+      </div>
+      <label class="check"><input type="checkbox" id="translateSentence"> Переводить также всё предложение</label>
+    </section>
+
+    <section>
+      <h2>2. Anki</h2>
+      <div class="grid">
+        <div>
+          <label for="ankiUrl">Адрес AnkiConnect</label>
+          <input id="ankiUrl" type="text">
+        </div>
+        <div>
+          <label for="ankiKey">API-ключ AnkiConnect (если задан)</label>
+          <input id="ankiKey" type="password" autocomplete="off">
+        </div>
+      </div>
+      <div class="row">
+        <button id="check" class="secondary">Проверить подключение</button>
+        <span id="check-status" class="inline-status"></span>
+      </div>
+      <div class="grid">
+        <div>
+          <label for="deckName">Колода</label>
+          <input id="deckName" type="text" list="decks">
+          <datalist id="decks"></datalist>
+          <small>Можно выбрать из списка или ввести новую — она будет создана.</small>
+        </div>
+        <div>
+          <label for="modelName">Тип записи</label>
+          <select id="modelName"></select>
+        </div>
+        <div>
+          <label for="frontField">Поле «лицо» (слово + предложение)</label>
+          <select id="frontField"></select>
+        </div>
+        <div>
+          <label for="backField">Поле «оборот» (перевод)</label>
+          <select id="backField"></select>
+        </div>
+      </div>
+      <label for="tags">Теги</label>
+      <input id="tags" type="text">
+    </section>
+
+    <section>
+      <h2>3. Поведение</h2>
+      <label for="modifier">Срабатывать на двойной клик</label>
+      <select id="modifier">
+        <option value="none">всегда</option>
+        <option value="alt">только с зажатым Alt</option>
+        <option value="ctrl">только с зажатым Ctrl</option>
+        <option value="shift">только с зажатым Shift</option>
+      </select>
+    </section>
+
+    <div class="actions">
+      <button id="save">Сохранить</button>
+      <span id="save-status" class="inline-status"></span>
+    </div>
+  </main>
+  <script src="options.js"></script>
+</body>
+</html>

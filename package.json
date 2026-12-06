@@ -1,0 +1,16 @@
+{
+  "name": "anki-word-catcher",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Firefox extension: double-click a word → translation → Anki flashcard via AnkiConnect",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test",
+    "lint": "web-ext lint --source-dir src",
+    "start": "web-ext run --source-dir src",
+    "build": "web-ext build --source-dir src --overwrite-dest"
+  },
+  "devDependencies": {
+    "web-ext": "^8.0.0"
+  }
+}
